@@ -7,22 +7,22 @@ export class BooksService {
   constructor(@Inject('BOOKS_CLIENT') private client: ClientProxy) {}
 
   create(book: BookDto) {
-    this.client.emit('books.create', book);
+    return this.client.emit('books.create', book);
   }
 
   update(id: number, book: BookDto) {
-    this.client.emit('books.update', { id, book });
+    return this.client.emit('books.update', { id, book });
   }
 
   delete(id: number) {
-    this.client.emit('books.delete', { id });
+    return this.client.emit('books.delete', { id });
   }
 
   findOne(id: number) {
-    this.client.emit('books.findOne', { id });
+    return this.client.emit('books.findOne', { id });
   }
 
   findAll(offset: number, limit: number) {
-    this.client.emit('books.findAll', { offset, limit });
+    return this.client.emit('books.findAll', { offset, limit });
   }
 }

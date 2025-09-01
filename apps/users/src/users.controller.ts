@@ -1,9 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { EventPattern, Payload } from '@nestjs/microservices';
+import { EventPattern, MessagePattern, Payload } from '@nestjs/microservices';
 import { UserDto } from './dto/user.dto';
 
-@Controller('users')
+@Controller()
 export class UsersController {
   constructor(private service: UsersService) {}
 
@@ -27,7 +27,7 @@ export class UsersController {
     return this.service.findOne(id);
   }
 
-  @EventPattern('users.findAll')
+  @MessagePattern({ cmd: 'users.findAll' })
   findAll(@Payload() data: { limit: number; offset: number }) {
     return this.service.findAll(data.offset, data.limit);
   }

@@ -3,7 +3,7 @@ import { BooksService } from './books.service';
 import { EventPattern, Payload } from '@nestjs/microservices';
 import { BookDto } from './dto/book.dto';
 
-@Controller('books')
+@Controller()
 export class BooksController {
   constructor(private service: BooksService) {}
 

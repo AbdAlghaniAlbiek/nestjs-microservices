@@ -8,8 +8,18 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
     ClientsModule.register([
       {
         name: 'BOOKS_CLIENT',
-        transport: Transport.TCP,
-        options: { port: 3001 },
+        transport: Transport.RMQ,
+        options: {
+          urls: ['amqp://guest:guest@127.0.0.1:5672'],
+          queue: 'books_queue',
+          queueOptions: {
+            durable: false,
+          },
+          socketOptions: {
+            heartbeatIntervalInSeconds: 60,
+            reconnectTimeInSeconds: 5,
+          },
+        },
       },
     ]),
   ],

@@ -74,13 +74,14 @@ export class UsersService {
   }
 
   findAll(offset: number, limit: number) {
-    const afterOffsetUsers = this.users.filter((user) => user.id > offset);
-    const filteredUsers: UserDto[] = [];
+    // const afterOffsetUsers = this.users.filter((user) => user.id > offset);
+    // const filteredUsers: UserDto[] = [];
 
-    for (let i = 0; i < limit; i++) {
-      filteredUsers.push(afterOffsetUsers[i]);
-    }
+    // for (let i = 0; i < limit; i++) {
+    //   filteredUsers.push(afterOffsetUsers[i]);
+    // }
 
-    return filteredUsers;
+    // return filteredUsers;
+    return this.users;
   }
 }

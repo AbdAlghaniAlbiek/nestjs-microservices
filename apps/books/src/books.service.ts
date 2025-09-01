@@ -77,13 +77,15 @@ export class BooksService {
   }
 
   findAll(offset: number, limit: number) {
-    const afterOffsetBooks = this.books.filter((boo) => boo.id > offset);
-    const filteredBooks: BookDto[] = [];
+    // const afterOffsetBooks = this.books.filter((boo) => boo.id > offset);
+    // const filteredBooks: BookDto[] = [];
 
-    for (let i = 0; i < limit; i++) {
-      filteredBooks.push(afterOffsetBooks[i]);
-    }
+    // for (let i = 0; i < limit; i++) {
+    //   filteredBooks.push(afterOffsetBooks[i]);
+    // }
 
-    return filteredBooks;
+    // return filteredBooks;
+
+    return this.books;
   }
 }

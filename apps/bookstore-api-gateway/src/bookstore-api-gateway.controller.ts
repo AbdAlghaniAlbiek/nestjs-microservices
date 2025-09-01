@@ -8,7 +8,7 @@ export class BookstoreApiGatewayController {
   ) {}
 
   @Get()
-  getHello(): string {
-    return this.bookstoreApiGatewayService.getHello();
+  getHello() {
+    // return this.bookstoreApiGatewayService.getHello();
   }
 }

@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Post,
   Put,
   Query,
@@ -36,7 +37,10 @@ export class UsersController {
   }
 
   @Get('')
-  findAll(@Query('offset') offset: number, @Query('offset') limit: number) {
+  findAll(
+    @Query('offset', ParseIntPipe) offset: number,
+    @Query('limit', ParseIntPipe) limit: number,
+  ) {
     return this.service.findAll(offset, limit);
   }
 }
