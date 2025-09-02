@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { UsersModule } from './users.module';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { ExceptionFilter } from 'apps/books/src/errors/exceptoin-filter';
 
 async function bootstrap() {
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(
@@ -22,6 +23,9 @@ async function bootstrap() {
       },
     },
   );
+
+  // app.useGlobalFilters(new ExceptionFilter());
+
   await app.listen();
 }
 bootstrap();

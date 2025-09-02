@@ -1,5 +1,10 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { UserDto } from './dto/user.dto';
+import { RpcException } from '@nestjs/microservices';
 
 @Injectable()
 export class UsersService {
@@ -28,7 +33,10 @@ export class UsersService {
   create(user: UserDto) {
     const isUserEmailExist = this.users.some((usr) => usr.email === user.email);
     if (isUserEmailExist) {
-      throw new BadRequestException(`There is another user with same email`);
+      throw new RpcException({
+        status: 400,
+        message: `There is another user with same email`,
+      });
     }
 
     this.users.push(user);
@@ -38,7 +46,11 @@ export class UsersService {
   private checkUserExist(id: number) {
     const isUserExist = this.users.some((usr) => usr.id === id);
     if (!isUserExist) {
-      throw new BadRequestException(`user with id ${id} not exist`);
+      throw new RpcException({
+        name: NotFoundException.name,
+        status: 404,
+        message: `user with id ${id} not exist`,
+      });
     }
   }
 
@@ -49,7 +61,10 @@ export class UsersService {
       (usr) => usr.email === user.email && usr.id !== id,
     );
     if (isUserEmailExist) {
-      throw new BadRequestException(`There is another user with same email`);
+      throw new RpcException({
+        status: 400,
+        message: `There is another user with same email`,
+      });
     }
 
     this.users = this.users.filter((usr) => {
