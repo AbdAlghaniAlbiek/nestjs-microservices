@@ -2,13 +2,13 @@ import { Controller, Get, UseFilters } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { EventPattern, MessagePattern, Payload } from '@nestjs/microservices';
 import { UserDto } from './dto/user.dto';
-import { ExceptionFilter } from '../errors/exceptoin-filter';
+import { ExceptionFilter } from 'shared/errors/exceptoin-filter';
 
+@UseFilters(new ExceptionFilter())
 @Controller()
 export class UsersController {
   constructor(private service: UsersService) {}
 
-  @UseFilters(new ExceptionFilter())
   @MessagePattern({ cmd: 'users.create' })
   create(@Payload() user: UserDto) {
     return this.service.create(user);
@@ -20,13 +20,13 @@ export class UsersController {
   }
 
   @MessagePattern({ cmd: 'users.delete' })
-  delete(@Payload() id: number) {
-    return this.service.delete(id);
+  delete(@Payload() data: { id: number }) {
+    return this.service.delete(data.id);
   }
 
   @MessagePattern({ cmd: 'users.findOne' })
-  findOne(@Payload() id: number) {
-    return this.service.findOne(id);
+  findOne(@Payload() data: { id: number }) {
+    return this.service.findOne(data.id);
   }
 
   @MessagePattern({ cmd: 'users.findAll' })

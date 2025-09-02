@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Post,
   Put,
   Query,
@@ -21,22 +22,25 @@ export class BooksController {
   }
 
   @Put(':id')
-  update(@Param('id') id: number, @Body() book: BookDto) {
+  update(@Param('id', ParseIntPipe) id: number, @Body() book: BookDto) {
     return this.service.update(id, book);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: number) {
+  delete(@Param('id', ParseIntPipe) id: number) {
     return this.service.delete(id);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: number) {
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.service.findOne(id);
   }
 
   @Get('')
-  findAll(@Query('offset') offset: number, @Query('offset') limit: number) {
+  findAll(
+    @Query('offset', ParseIntPipe) offset: number,
+    @Query('limit', ParseIntPipe) limit: number,
+  ) {
     return this.service.findAll(offset, limit);
   }
 }

@@ -47,7 +47,6 @@ export class UsersService {
     const isUserExist = this.users.some((usr) => usr.id === id);
     if (!isUserExist) {
       throw new RpcException({
-        name: NotFoundException.name,
         status: 404,
         message: `user with id ${id} not exist`,
       });
@@ -67,9 +66,11 @@ export class UsersService {
       });
     }
 
-    this.users = this.users.filter((usr) => {
+    this.users = this.users.map((usr) => {
       if (usr.id === id) {
         return { ...usr, ...user };
+      } else {
+        return usr;
       }
     });
 
@@ -79,7 +80,10 @@ export class UsersService {
   delete(id: number) {
     this.checkUserExist(id);
 
+    const user = this.users.find((usr) => usr.id === id);
     this.users = this.users.filter((usr) => usr.id !== id);
+
+    return user;
   }
 
   findOne(id: number) {

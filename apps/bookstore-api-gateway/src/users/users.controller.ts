@@ -23,17 +23,17 @@ export class UsersController {
   }
 
   @Put(':id')
-  update(@Param('id') id: number, @Body() user: UserDto) {
+  update(@Param('id', ParseIntPipe) id: number, @Body() user: UserDto) {
     return this.service.update(id, user);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: number) {
+  delete(@Param('id', ParseIntPipe) id: number) {
     return this.service.delete(id);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: number) {
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.service.findOne(id);
   }
 

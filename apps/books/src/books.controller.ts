@@ -1,34 +1,37 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, UseFilters } from '@nestjs/common';
 import { BooksService } from './books.service';
-import { EventPattern, Payload } from '@nestjs/microservices';
+import { EventPattern, MessagePattern, Payload } from '@nestjs/microservices';
 import { BookDto } from './dto/book.dto';
+import { ExceptionFilter } from 'shared/errors/exceptoin-filter';
 
+@UseFilters(new ExceptionFilter())
 @Controller()
 export class BooksController {
   constructor(private service: BooksService) {}
 
-  @EventPattern('books.create')
-  create(@Payload() user: BookDto) {
-    return this.service.create(user);
+  @MessagePattern('books.create')
+  create(@Payload() book: BookDto) {
+    return this.service.create(book);
   }
 
-  @EventPattern('books.update')
+  @MessagePattern('books.update')
   update(@Payload() data: { book: BookDto; id: number }) {
     return this.service.update(data.id, data.book);
   }
 
-  @EventPattern('books.delete')
-  delete(@Payload() id: number) {
-    return this.service.delete(id);
+  @MessagePattern('books.delete')
+  delete(@Payload() data: { id: number }) {
+    return this.service.delete(data.id);
   }
 
-  @EventPattern('books.findOne')
-  findOne(@Payload() id: number) {
-    return this.service.findOne(id);
+  @MessagePattern('books.findOne')
+  findOne(@Payload() data: { id: number }) {
+    return this.service.findOne(data.id);
   }
 
-  @EventPattern('books.findAll')
+  @MessagePattern('books.findAll')
   findAll(@Payload() data: { limit: number; offset: number }) {
+    console.log('checke here 2');
     return this.service.findAll(data.offset, data.limit);
   }
 }

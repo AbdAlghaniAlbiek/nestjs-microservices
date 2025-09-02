@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { BookDto } from './dto/book.dto';
+import { RpcException } from '@nestjs/microservices';
 
 @Injectable()
 export class BooksService {
@@ -31,7 +32,10 @@ export class BooksService {
   create(book: BookDto) {
     const isBookTitleExist = this.books.some((boo) => boo.title === book.title);
     if (isBookTitleExist) {
-      throw new BadRequestException(`There is another book with same title`);
+      throw new RpcException({
+        message: `There is another book with same title`,
+        status: 400,
+      });
     }
 
     this.books.push(book);
@@ -41,7 +45,10 @@ export class BooksService {
   private checkBookExist(id: number) {
     const isBookExist = this.books.some((boo) => boo.id === id);
     if (!isBookExist) {
-      throw new BadRequestException(`book with id ${id} not exist`);
+      throw new RpcException({
+        status: 404,
+        message: `user with id ${id} not exist`,
+      });
     }
   }
 
@@ -52,12 +59,17 @@ export class BooksService {
       (boo) => boo.title === book.title && boo.id !== id,
     );
     if (isbookTitleExist) {
-      throw new BadRequestException(`There is another book with same title`);
+      throw new RpcException({
+        message: `There is another book with same title`,
+        status: 400,
+      });
     }
 
-    this.books = this.books.filter((boo) => {
+    this.books = this.books.map((boo) => {
       if (boo.id === id) {
         return { ...boo, ...book };
+      } else {
+        return boo;
       }
     });
 
@@ -67,7 +79,10 @@ export class BooksService {
   delete(id: number) {
     this.checkBookExist(id);
 
+    const book = this.books.find((boo) => boo.id === id);
     this.books = this.books.filter((boo) => boo.id !== id);
+
+    return book;
   }
 
   findOne(id: number) {

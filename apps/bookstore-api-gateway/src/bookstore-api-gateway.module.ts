@@ -5,7 +5,7 @@ import { UsersModule } from './users/users.module';
 import { BooksModule } from './books/books.module';
 
 @Module({
-  imports: [UsersModule, BooksModule],
+  imports: [BooksModule, UsersModule],
   // controllers: [BookstoreApiGatewayController],
   // providers: [BookstoreApiGatewayUsersService],
 })
